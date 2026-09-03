@@ -1,0 +1,90 @@
+<!--
+  TEMPLATE: decision-tree.svg
+  Uso: árvore de decisão com diamantes e branches SIM/NÃO
+
+  Estrutura:
+    [Card inicial] → ◇ Decisão 1 → SIM: [Card A] / NÃO: [Card B]
+                                        ↓
+                                    ◇ Decisão 2 → SIM: [Card C] / NÃO: [Card D]
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#000" flood-opacity="0.08"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- HEADER -->
+  <text x="450" y="45" text-anchor="middle" font-size="26" font-weight="800" fill="#0F172A">{{TITLE}}</text>
+  <text x="450" y="72" text-anchor="middle" font-size="13" fill="#64748B">{{TAGLINE}}</text>
+
+  <!-- CARD INICIAL -->
+  <g filter="url(#cardShadow)">
+    <rect x="350" y="100" width="200" height="80" rx="12" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2"/>
+    <circle cx="378" cy="128" r="14" fill="#3B82F6"/>
+    <text x="378" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="#FFF">1</text>
+    <text x="400" y="132" font-size="13" font-weight="700" fill="#1E3A8A">{{START_TITLE}}</text>
+    <text x="370" y="158" font-size="11" fill="#374151">{{START_DESC}}</text>
+  </g>
+  <line x1="450" y1="180" x2="450" y2="210" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- DECISÃO 1 -->
+  <g transform="translate(450,260)">
+    <polygon points="0,-50 90,0 0,50 -90,0" fill="#D1FAE5" stroke="#10B981" stroke-width="2" filter="url(#cardShadow)"/>
+    <text x="0" y="-3" text-anchor="middle" font-size="12" font-weight="700" fill="#064E3B">{{DECISION_1_LINE_1}}</text>
+    <text x="0" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="#064E3B">{{DECISION_1_LINE_2}}</text>
+  </g>
+
+  <!-- BRANCHES SIM e NÃO da Decisão 1 -->
+  <line x1="540" y1="260" x2="660" y2="260" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="600" y="252" font-size="12" font-weight="700" fill="#10B981">SIM</text>
+
+  <line x1="360" y1="260" x2="240" y2="260" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="298" y="252" font-size="12" font-weight="700" fill="#EF4444">NÃO</text>
+
+  <!-- CARD SIM (direita) -->
+  <g filter="url(#cardShadow)">
+    <rect x="660" y="220" width="200" height="80" rx="12" fill="#D1FAE5" stroke="#10B981" stroke-width="2"/>
+    <text x="760" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="#064E3B">{{BRANCH_SIM_TITLE}}</text>
+    <text x="760" y="276" text-anchor="middle" font-size="11" fill="#374151">{{BRANCH_SIM_DESC}}</text>
+  </g>
+
+  <!-- CARD NÃO (esquerda) -->
+  <g filter="url(#cardShadow)">
+    <rect x="40" y="220" width="200" height="80" rx="12" fill="#FED7AA" stroke="#F97316" stroke-width="2"/>
+    <text x="140" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="#7C2D12">{{BRANCH_NAO_TITLE}}</text>
+    <text x="140" y="276" text-anchor="middle" font-size="11" fill="#374151">{{BRANCH_NAO_DESC}}</text>
+  </g>
+
+  <!-- Continuação SIM → Decisão 2 -->
+  <line x1="760" y1="300" x2="760" y2="340" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g transform="translate(760,400)">
+    <polygon points="0,-50 90,0 0,50 -90,0" fill="#D1FAE5" stroke="#10B981" stroke-width="2" filter="url(#cardShadow)"/>
+    <text x="0" y="-3" text-anchor="middle" font-size="12" font-weight="700" fill="#064E3B">{{DECISION_2_LINE_1}}</text>
+    <text x="0" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="#064E3B">{{DECISION_2_LINE_2}}</text>
+  </g>
+
+  <line x1="760" y1="450" x2="760" y2="490" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="775" y="478" font-size="12" font-weight="700" fill="#10B981">SIM</text>
+
+  <line x1="670" y1="400" x2="560" y2="400" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="600" y="392" font-size="12" font-weight="700" fill="#EF4444">NÃO</text>
+
+  <!-- Cards finais -->
+  <g filter="url(#cardShadow)">
+    <rect x="660" y="490" width="200" height="80" rx="12" fill="#FECACA" stroke="#EF4444" stroke-width="2"/>
+    <text x="760" y="522" text-anchor="middle" font-size="13" font-weight="700" fill="#7F1D1D">{{FINAL_SIM_TITLE}}</text>
+    <text x="760" y="546" text-anchor="middle" font-size="11" fill="#374151">{{FINAL_SIM_DESC}}</text>
+  </g>
+
+  <g filter="url(#cardShadow)">
+    <rect x="360" y="360" width="200" height="80" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+    <text x="460" y="392" text-anchor="middle" font-size="13" font-weight="700" fill="#78350F">{{FINAL_NAO_TITLE}}</text>
+    <text x="460" y="416" text-anchor="middle" font-size="11" fill="#374151">{{FINAL_NAO_DESC}}</text>
+  </g>
+</svg>

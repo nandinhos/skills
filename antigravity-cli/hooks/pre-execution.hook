@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# hooks/pre-execution.hook — Executado antes de qualquer tarefa
+
+set -euo pipefail
+
+echo "[pre-execution] Verificando ambiente..."
+
+if ! command -v agy &> /dev/null; then
+  echo "[pre-execution] WARNING: agy not found in PATH"
+fi
+
+if [[ -f "./lint.sh" ]]; then
+  echo "[pre-execution] Running lint check..."
+  ./lint.sh || echo "[pre-execution] Lint check failed, continuing..."
+fi
+
+if [[ -f "./scripts/safety-check.sh" ]]; then
+  echo "[pre-execution] Running safety check..."
+  ./scripts/safety-check.sh || echo "[pre-execution] Safety check failed"
+fi
+
+echo "[pre-execution] Ready to proceed"

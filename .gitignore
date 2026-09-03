@@ -1,0 +1,22 @@
+# Arquivos compactados e backups legados
+*.rar
+*.zip
+*.tar.gz
+*.7z
+*.bak
+*.tmp
+*.swp
+s
+
+# WSL Zone Identifiers
+*Zone.Identifier
+*:Zone.Identifier
+
+# Python e caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

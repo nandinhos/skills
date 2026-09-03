@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# hooks/post-execution.hook — Executado após cada tarefa
+
+set -euo pipefail
+
+TASK_ID="${1:-}"
+RESULT="${2:-success}"
+
+echo "[post-execution] Finalizando tarefa: $TASK_ID"
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SKILL_DIR="$(dirname "$SCRIPT_DIR")"
+
+if [[ "$RESULT" == "success" ]]; then
+  echo "[post-execution] Task succeeded, validating output..."
+
+  if [[ -d "/tmp/antigravity-cli/$TASK_ID" ]]; then
+    "$SKILL_DIR/self-evolution/lesson-extractor.sh" "SUCCESS: $TASK_ID" "Task completed successfully"
+  fi
+else
+  echo "[post-execution] Task failed, triggering debugging..."
+  "$SKILL_DIR/self-evolution/lesson-extractor.sh" "FAILURE: $TASK_ID" "Task failed with result: $RESULT"
+fi
+
+echo "[post-execution] Post-execution complete"

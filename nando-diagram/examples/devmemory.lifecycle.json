@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Ciclo de vida da Captura",
+    "subtitle": "Estados reais do enum CaptureStatus + destino da memória — renderizado pelo Archify",
+    "output": "devmemory-lifecycle.html",
+    "viewBox": [
+      980,
+      660
+    ]
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "Fases da captura"
+    },
+    {
+      "id": "waiting",
+      "label": "Validação"
+    },
+    {
+      "id": "exceptions",
+      "label": "Recorrência"
+    },
+    {
+      "id": "terminal",
+      "label": "Saídas terminais"
+    }
+  ],
+  "states": [
+    {
+      "id": "queued",
+      "type": "start",
+      "label": "Pending",
+      "sublabel": "captura recebida",
+      "lane": "main",
+      "col": 0,
+      "step": "01",
+      "tag": "entrada"
+    },
+    {
+      "id": "planning",
+      "type": "active",
+      "label": "Sanitized",
+      "sublabel": "segredos redigidos",
+      "lane": "main",
+      "col": 1,
+      "step": "02",
+      "tag": "sanitize"
+    },
+    {
+      "id": "executing",
+      "type": "active",
+      "label": "Curating",
+      "sublabel": "motor MiniMax",
+      "lane": "main",
+      "col": 2,
+      "step": "03",
+      "tag": "draft"
+    },
+    {
+      "id": "reviewing",
+      "type": "decision",
+      "label": "Policy",
+      "sublabel": "promove?",
+      "lane": "main",
+      "col": 3,
+      "step": "04",
+      "tag": "check"
+    },
+    {
+      "id": "completed",
+      "type": "success",
+      "label": "Curated",
+      "sublabel": "memória / dedup",
+      "lane": "main",
+      "col": 4,
+      "step": "05",
+      "tag": "ok"
+    },
+    {
+      "id": "approval",
+      "type": "waiting",
+      "label": "Doc-validate",
+      "sublabel": "Context7",
+      "lane": "waiting",
+      "col": 0,
+      "tag": "grounded"
+    },
+    {
+      "id": "blocked",
+      "type": "waiting",
+      "label": "Recurrence",
+      "sublabel": "match ↑contagem",
+      "lane": "waiting",
+      "col": 1,
+      "tag": "dedup"
+    },
+    {
+      "id": "failed",
+      "type": "failure",
+      "label": "Failed",
+      "sublabel": "motor falhou",
+      "lane": "exceptions",
+      "col": 0,
+      "yOffset": 78,
+      "tag": "sem retry"
+    },
+    {
+      "id": "cancelled",
+      "type": "failure",
+      "label": "Discarded",
+      "sublabel": "política barrou",
+      "lane": "terminal",
+      "col": 0,
+      "tag": "terminal"
+    },
+    {
+      "id": "expired",
+      "type": "failure",
+      "label": "Superseded",
+      "sublabel": "substituída",
+      "lane": "terminal",
+      "col": 1,
+      "tag": "terminal"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "executing",
+      "to": "approval",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight"
+    },
+    {
+      "from": "reviewing",
+      "to": "blocked",
+      "variant": "default",
+      "route": "drop"
+    },
+    {
+      "from": "executing",
+      "to": "failed",
+      "variant": "security",
+      "fromSide": "left",
+      "toSide": "top",
+      "via": [
+        [
+          340,
+          342
+        ],
+        [
+          402,
+          342
+        ]
+      ]
+    },
+    {
+      "from": "blocked",
+      "to": "expired",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight"
+    },
+    {
+      "from": "approval",
+      "to": "cancelled",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Caminho principal",
+      "items": [
+        "Cinco fases: pending → sanitized → curating → policy → curated",
+        "O trilho horizontal carrega o ciclo primário",
+        "Curated é uma fase, não uma caixa solta"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Validação + dedup",
+      "items": [
+        "Doc-validate (Context7) fundamenta memórias confirmed ≥ 0.8",
+        "Recorrência casa com memória existente e incrementa",
+        "Estes estados não encerram a captura"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Terminais",
+      "items": [
+        "Discarded: a política barrou a captura",
+        "Superseded: memória substituída por versão melhor",
+        "Saídas terminais não voltam para o fluxo ativo"
+      ]
+    }
+  ]
+}

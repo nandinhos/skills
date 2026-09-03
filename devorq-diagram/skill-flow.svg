@@ -1,0 +1,279 @@
+<!--
+  TEMPLATE: skill-flow.svg
+  Uso: diagrama de skill / agente / workflow de IA
+  Modelo canônico baseado em "Systematic Debugging"
+
+  PLACEHOLDERS principais:
+    {{TITLE}}              — título do diagrama (ex: "FLUXO: SKILL DE CODE-REVIEW")
+    {{TAGLINE}}            — subtítulo curto
+    {{NODE_X_TITLE}}       — título do nó X
+    {{NODE_X_DESC}}        — microcopy do nó X (≤15 palavras)
+    {{CONTAINER_TITLE}}    — título do subprocesso central
+    {{SUBSTEP_X}}          — sub-passo X dentro do container
+    {{ASIDE_TITLE}}        — título do aside (default: "SOBRE A SKILL")
+    {{ASIDE_BULLET_X}}     — bullet X do aside
+    {{RESUMO_LABEL_X}}     — label X da faixa "EM RESUMO"
+
+  CORES (substituir conforme papel):
+    azul:    bg=#DBEAFE  border=#3B82F6  text=#1E3A8A
+    verde:   bg=#D1FAE5  border=#10B981  text=#064E3B
+    laranja: bg=#FED7AA  border=#F97316  text=#7C2D12
+    roxo:    bg=#EDE9FE  border=#8B5CF6  text=#4C1D95
+    vermelho:bg=#FECACA  border=#EF4444  text=#7F1D1D
+    amarelo: bg=#FEF3C7  border=#F59E0B  text=#78350F
+    ciano:   bg=#CFFAFE  border=#06B6D4  text=#164E63
+
+  CONECTORES — REGRAS:
+  - Linha reta: para nós alinhados verticalmente
+  - Cotovelo (path): para mudança de coluna (90°)
+  - Curva (Bezier): para loops de retorno
+  - Labels de decisão: usar rect com background colorido (verde=SIM, vermelho=NÃO)
+  - marker-end: SEMPRE incluir em conectores que apontam para próximo nó
+
+  ANTI-PADRÕES:
+  - Path zero-length (M X Y L X Y)
+  - Linha duplicada
+  - Label sem background (texto solto)
+  - Conector sem marker-end
+
+  Este template é uma BASE. Ajuste posições Y dinamicamente conforme o número de nós.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1320" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <!-- Sombra sutil reutilizável -->
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#000" flood-opacity="0.08"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.06"/>
+    </filter>
+    <!-- Marker de seta -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- ================ HEADER ================ -->
+  <text x="512" y="50" text-anchor="middle" font-size="30" font-weight="800" fill="#0F172A">{{TITLE}}</text>
+  <text x="512" y="78" text-anchor="middle" font-size="14" fill="#64748B">{{TAGLINE}}</text>
+
+  <!-- ================ FLUXO TOPO HORIZONTAL: 3 cards ================ -->
+  <!-- Card 1 - Início (azul) -->
+  <g filter="url(#cardShadow)">
+    <rect x="40" y="110" width="290" height="100" rx="12" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2"/>
+    <circle cx="68" cy="138" r="16" fill="#3B82F6"/>
+    <text x="68" y="144" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF">1</text>
+    <text x="100" y="142" font-size="14" font-weight="700" fill="#1E3A8A">{{NODE_1_TITLE}}</text>
+    <!-- Ícone clipboard-list -->
+    <g transform="translate(60,160)" stroke="#1E40AF" stroke-width="2" fill="none" stroke-linecap="round">
+      <rect x="0" y="0" width="18" height="26" rx="2"/>
+      <rect x="4" y="-3" width="10" height="6" rx="1"/>
+      <line x1="4" y1="11" x2="14" y2="11"/>
+      <line x1="4" y1="17" x2="14" y2="17"/>
+    </g>
+    <text x="100" y="170" font-size="11" fill="#374151">{{NODE_1_DESC_LINE_1}}</text>
+    <text x="100" y="184" font-size="11" fill="#374151">{{NODE_1_DESC_LINE_2}}</text>
+    <text x="100" y="198" font-size="11" fill="#374151">{{NODE_1_DESC_LINE_3}}</text>
+  </g>
+
+  <!-- Card 2 - Execução (verde) -->
+  <g filter="url(#cardShadow)">
+    <rect x="367" y="110" width="290" height="100" rx="12" fill="#D1FAE5" stroke="#10B981" stroke-width="2"/>
+    <circle cx="395" cy="138" r="16" fill="#10B981"/>
+    <text x="395" y="144" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF">2</text>
+    <text x="427" y="142" font-size="14" font-weight="700" fill="#064E3B">{{NODE_2_TITLE}}</text>
+    <!-- Ícone bot -->
+    <g transform="translate(385,158)" stroke="#047857" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="2" width="20" height="18" rx="2"/>
+      <line x1="10" y1="-2" x2="10" y2="2"/>
+      <circle cx="6" cy="11" r="1" fill="#047857"/>
+      <circle cx="14" cy="11" r="1" fill="#047857"/>
+    </g>
+    <text x="427" y="170" font-size="11" fill="#374151">{{NODE_2_DESC_LINE_1}}</text>
+    <text x="427" y="184" font-size="11" fill="#374151">{{NODE_2_DESC_LINE_2}}</text>
+    <text x="427" y="198" font-size="11" fill="#374151">{{NODE_2_DESC_LINE_3}}</text>
+  </g>
+
+  <!-- Card 3 - Detecção (laranja) -->
+  <g filter="url(#cardShadow)">
+    <rect x="694" y="110" width="290" height="100" rx="12" fill="#FED7AA" stroke="#F97316" stroke-width="2"/>
+    <circle cx="722" cy="138" r="16" fill="#F97316"/>
+    <text x="722" y="144" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF">3</text>
+    <text x="754" y="142" font-size="14" font-weight="700" fill="#7C2D12">{{NODE_3_TITLE}}</text>
+    <!-- Ícone alert-triangle -->
+    <g transform="translate(714,158)" stroke="#C2410C" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 0 L22 18 L0 18 Z"/>
+      <line x1="11" y1="7" x2="11" y2="12"/>
+      <circle cx="11" cy="15" r="0.8" fill="#C2410C"/>
+    </g>
+    <text x="754" y="170" font-size="11" fill="#374151">{{NODE_3_DESC_LINE_1}}</text>
+    <text x="754" y="184" font-size="11" fill="#374151">{{NODE_3_DESC_LINE_2}}</text>
+    <text x="754" y="198" font-size="11" font-weight="700" fill="#7C2D12">{{NODE_3_DESC_LINE_3_HIGHLIGHTED}}</text>
+  </g>
+
+  <!-- Conectores horizontais do topo: 1→2→3 -->
+  <line x1="330" y1="160" x2="367" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="657" y1="160" x2="694" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Conector 3↓ (entra no container roxo) -->
+  <line x1="839" y1="210" x2="839" y2="240" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ================ CONTAINER ROXO — SUBPROCESSO CENTRAL ================ -->
+  <g filter="url(#cardShadow)">
+    <rect x="170" y="240" width="540" height="540" rx="16" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2"/>
+    <circle cx="200" cy="270" r="16" fill="#8B5CF6"/>
+    <text x="200" y="276" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF">4</text>
+    <text x="232" y="276" font-size="16" font-weight="800" fill="#4C1D95">{{CONTAINER_TITLE}}</text>
+
+    <!-- Sub-passo 1 -->
+    <g filter="url(#cardShadow)">
+      <rect x="200" y="300" width="480" height="80" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5"/>
+      <text x="220" y="325" font-size="13" font-weight="700" fill="#4C1D95">1. {{SUBSTEP_1_TITLE}}</text>
+      <text x="220" y="345" font-size="11" fill="#374151">{{SUBSTEP_1_DESC_LINE_1}}</text>
+      <text x="220" y="360" font-size="11" fill="#374151">{{SUBSTEP_1_DESC_LINE_2}}</text>
+    </g>
+
+    <!-- Sub-passo 2 -->
+    <g filter="url(#cardShadow)">
+      <rect x="200" y="394" width="480" height="80" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5"/>
+      <text x="220" y="419" font-size="13" font-weight="700" fill="#4C1D95">2. {{SUBSTEP_2_TITLE}}</text>
+      <text x="220" y="439" font-size="11" fill="#374151">{{SUBSTEP_2_DESC_LINE_1}}</text>
+      <text x="220" y="454" font-size="11" fill="#374151">{{SUBSTEP_2_DESC_LINE_2}}</text>
+    </g>
+
+    <!-- Sub-passo 3 -->
+    <g filter="url(#cardShadow)">
+      <rect x="200" y="488" width="480" height="80" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5"/>
+      <text x="220" y="513" font-size="13" font-weight="700" fill="#4C1D95">3. {{SUBSTEP_3_TITLE}}</text>
+      <text x="220" y="533" font-size="11" fill="#374151">{{SUBSTEP_3_DESC_LINE_1}}</text>
+      <text x="220" y="548" font-size="11" fill="#374151">{{SUBSTEP_3_DESC_LINE_2}}</text>
+    </g>
+
+    <!-- Sub-passo 4 -->
+    <g filter="url(#cardShadow)">
+      <rect x="200" y="582" width="480" height="80" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5"/>
+      <text x="220" y="607" font-size="13" font-weight="700" fill="#4C1D95">4. {{SUBSTEP_4_TITLE}}</text>
+      <text x="220" y="627" font-size="11" fill="#374151">{{SUBSTEP_4_DESC_LINE_1}}</text>
+      <text x="220" y="642" font-size="11" fill="#374151">{{SUBSTEP_4_DESC_LINE_2}}</text>
+    </g>
+
+    <!-- Sub-passo 5 -->
+    <g filter="url(#cardShadow)">
+      <rect x="200" y="676" width="480" height="80" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5"/>
+      <text x="220" y="701" font-size="13" font-weight="700" fill="#4C1D95">5. {{SUBSTEP_5_TITLE}}</text>
+      <text x="220" y="721" font-size="11" fill="#374151">{{SUBSTEP_5_DESC_LINE_1}}</text>
+      <text x="220" y="736" font-size="11" fill="#374151">{{SUBSTEP_5_DESC_LINE_2}}</text>
+    </g>
+
+    <!-- Conectores entre sub-passos -->
+    <line x1="440" y1="380" x2="440" y2="394" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <line x1="440" y1="474" x2="440" y2="488" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <line x1="440" y1="568" x2="440" y2="582" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <line x1="440" y1="662" x2="440" y2="676" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- ================ ASIDE - SOBRE A SKILL (à direita do container) ================ -->
+  <!-- NOTA: Nao use emojis em SVG de alta fidelidade. Use texto ou SVG paths. -->
+  <g>
+    <rect x="740" y="280" width="240" height="320" rx="14" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="860" y="306" text-anchor="middle" font-size="13" font-weight="800" fill="#4C1D95">{{ASIDE_TITLE}}</text>
+
+    <text x="760" y="340" font-size="11" fill="#1F2937" font-weight="700">{{ASIDE_BULLET_1_TITLE}}</text>
+    <text x="760" y="356" font-size="10" fill="#374151">{{ASIDE_BULLET_1_DESC_1}}</text>
+    <text x="760" y="370" font-size="10" fill="#374151">{{ASIDE_BULLET_1_DESC_2}}</text>
+
+    <text x="760" y="402" font-size="11" fill="#1F2937" font-weight="700">{{ASIDE_BULLET_2_TITLE}}</text>
+    <text x="760" y="418" font-size="10" fill="#374151">{{ASIDE_BULLET_2_DESC_1}}</text>
+    <text x="760" y="432" font-size="10" fill="#374151">{{ASIDE_BULLET_2_DESC_2}}</text>
+
+    <text x="760" y="464" font-size="11" fill="#1F2937" font-weight="700">{{ASIDE_BULLET_3_TITLE}}</text>
+    <text x="760" y="480" font-size="10" fill="#374151">{{ASIDE_BULLET_3_DESC_1}}</text>
+    <text x="760" y="494" font-size="10" fill="#374151">{{ASIDE_BULLET_3_DESC_2}}</text>
+
+    <text x="760" y="526" font-size="11" fill="#1F2937" font-weight="700">{{ASIDE_BULLET_4_TITLE}}</text>
+    <text x="760" y="542" font-size="10" fill="#374151">{{ASIDE_BULLET_4_DESC_1}}</text>
+    <text x="760" y="556" font-size="10" fill="#374151">{{ASIDE_BULLET_4_DESC_2}}</text>
+  </g>
+
+  <!-- ================ DECISÃO 1 — Diamante "Problema resolvido?" ================ -->
+  <g transform="translate(440,815)">
+    <polygon points="0,-50 80,0 0,50 -80,0" fill="#D1FAE5" stroke="#10B981" stroke-width="2" filter="url(#cardShadow)"/>
+    <circle cx="0" cy="-32" r="14" fill="#10B981"/>
+    <text x="0" y="-27" text-anchor="middle" font-size="13" font-weight="700" fill="#FFF">6</text>
+    <text x="0" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#064E3B">PROBLEMA</text>
+    <text x="0" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#064E3B">RESOLVIDO?</text>
+  </g>
+
+  <!-- Conector container 4 → diamante 6 -->
+  <line x1="440" y1="780" x2="440" y2="765" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Conector NÃO (volta ao container) -->
+  <path d="M 360 815 Q 130 815 130 510 Q 130 340 200 340" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="180" y="800" font-size="12" font-weight="700" fill="#EF4444">NÃO</text>
+
+  <!-- ================ NÓ 7 — REGISTRAR LIÇÃO (amarelo) ================ -->
+  <g filter="url(#cardShadow)">
+    <rect x="640" y="855" width="280" height="130" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+    <circle cx="668" cy="883" r="16" fill="#F59E0B"/>
+    <text x="668" y="889" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF">7</text>
+    <text x="700" y="887" font-size="14" font-weight="700" fill="#78350F">{{NODE_7_TITLE}}</text>
+    <text x="660" y="912" font-size="11" font-weight="700" fill="#78350F">Documentar:</text>
+    <text x="668" y="928" font-size="11" fill="#374151">• {{NODE_7_BULLET_1}}</text>
+    <text x="668" y="943" font-size="11" fill="#374151">• {{NODE_7_BULLET_2}}</text>
+    <text x="668" y="958" font-size="11" fill="#374151">• {{NODE_7_BULLET_3}}</text>
+    <text x="668" y="973" font-size="11" fill="#374151">• {{NODE_7_BULLET_4}}</text>
+  </g>
+
+  <!-- Conector SIM (diamante 6 → nó 7) -->
+  <line x1="520" y1="815" x2="640" y2="900" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="555" y="845" font-size="12" font-weight="700" fill="#10B981">SIM</text>
+
+  <!-- ================ NÓ 8 — COMPARAR (azul) ================ -->
+  <g filter="url(#cardShadow)">
+    <rect x="640" y="1010" width="280" height="80" rx="12" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2"/>
+    <circle cx="668" cy="1038" r="14" fill="#3B82F6"/>
+    <text x="668" y="1044" text-anchor="middle" font-size="14" font-weight="700" fill="#FFF">8</text>
+    <text x="690" y="1042" font-size="13" font-weight="700" fill="#1E3A8A">{{NODE_8_TITLE}}</text>
+    <text x="660" y="1062" font-size="11" fill="#374151">{{NODE_8_DESC_LINE_1}}</text>
+    <text x="660" y="1076" font-size="11" fill="#374151">{{NODE_8_DESC_LINE_2}}</text>
+  </g>
+
+  <!-- Conector 7 → 8 -->
+  <line x1="780" y1="985" x2="780" y2="1010" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ================ DECISÃO 2 — Lição nova? ================ -->
+  <g transform="translate(780,1140)">
+    <polygon points="0,-40 75,0 0,40 -75,0" fill="#D1FAE5" stroke="#10B981" stroke-width="2" filter="url(#cardShadow)"/>
+    <circle cx="0" cy="-26" r="12" fill="#10B981"/>
+    <text x="0" y="-22" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">9</text>
+    <text x="0" y="-2" text-anchor="middle" font-size="10" font-weight="700" fill="#064E3B">É UMA LIÇÃO</text>
+    <text x="0" y="12" text-anchor="middle" font-size="10" font-weight="700" fill="#064E3B">NOVA E</text>
+    <text x="0" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#064E3B">VALIDADA?</text>
+  </g>
+  <line x1="780" y1="1090" x2="780" y2="1100" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ================ FAIXA "EM RESUMO" ================ -->
+  <g>
+    <rect x="40" y="1220" width="944" height="80" rx="14" fill="none" stroke="#3B82F6" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="60" y="1252" font-size="14" font-weight="800" fill="#1E3A8A">EM RESUMO</text>
+    <!-- 8 ícones+labels equiespaçados — preencher dinamicamente -->
+    <text x="200" y="1252" font-size="20" text-anchor="middle">{{RESUMO_ICON_1}}</text>
+    <text x="200" y="1278" font-size="10" text-anchor="middle" fill="#475569">{{RESUMO_LABEL_1}}</text>
+    <text x="290" y="1262" font-size="14" fill="#3B82F6">→</text>
+    <text x="320" y="1252" font-size="20" text-anchor="middle">{{RESUMO_ICON_2}}</text>
+    <text x="320" y="1278" font-size="10" text-anchor="middle" fill="#475569">{{RESUMO_LABEL_2}}</text>
+    <text x="410" y="1262" font-size="14" fill="#3B82F6">→</text>
+    <text x="440" y="1252" font-size="20" text-anchor="middle">{{RESUMO_ICON_3}}</text>
+    <text x="440" y="1278" font-size="10" text-anchor="middle" fill="#475569">{{RESUMO_LABEL_3}}</text>
+    <text x="530" y="1262" font-size="14" fill="#3B82F6">→</text>
+    <text x="560" y="1252" font-size="20" text-anchor="middle">{{RESUMO_ICON_4}}</text>
+    <text x="560" y="1278" font-size="10" text-anchor="middle" fill="#475569">{{RESUMO_LABEL_4}}</text>
+    <text x="650" y="1262" font-size="14" fill="#3B82F6">→</text>
+    <text x="680" y="1252" font-size="20" text-anchor="middle">{{RESUMO_ICON_5}}</text>
+    <text x="680" y="1278" font-size="10" text-anchor="middle" fill="#475569">{{RESUMO_LABEL_5}}</text>
+    <text x="770" y="1262" font-size="14" fill="#3B82F6">→</text>
+    <text x="800" y="1252" font-size="20" text-anchor="middle">{{RESUMO_ICON_6}}</text>
+    <text x="800" y="1278" font-size="10" text-anchor="middle" fill="#475569">{{RESUMO_LABEL_6}}</text>
+    <text x="890" y="1262" font-size="14" fill="#3B82F6">→</text>
+    <text x="930" y="1252" font-size="20" text-anchor="middle">{{RESUMO_ICON_7}}</text>
+    <text x="930" y="1278" font-size="10" text-anchor="middle" fill="#475569">{{RESUMO_LABEL_7}}</text>
+  </g>
+</svg>

@@ -1,0 +1,74 @@
+<!--
+  TEMPLATE: flow-process.svg
+  Uso: fluxo de processo linear vertical (sem subprocesso encapsulado)
+
+  PLACEHOLDERS:
+    {{TITLE}}, {{TAGLINE}}
+    {{NODE_X_TITLE}}, {{NODE_X_DESC}}, {{NODE_X_COLOR_BG/BORDER/TEXT}}, {{NODE_X_NUMBER_BG}}
+
+  Suporta 4 cards verticais. Para mais, duplicar bloco e ajustar Y.
+  Card height: 100px. Spacing: 50px. Total Y por card: 150px.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 800" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#000" flood-opacity="0.08"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- HEADER -->
+  <text x="350" y="45" text-anchor="middle" font-size="26" font-weight="800" fill="#0F172A">{{TITLE}}</text>
+  <text x="350" y="72" text-anchor="middle" font-size="13" fill="#64748B">{{TAGLINE}}</text>
+
+  <!-- CARD 1 -->
+  <g filter="url(#cardShadow)">
+    <rect x="200" y="110" width="300" height="100" rx="12" fill="{{NODE_1_BG}}" stroke="{{NODE_1_BORDER}}" stroke-width="2"/>
+    <circle cx="228" cy="138" r="16" fill="{{NODE_1_BORDER}}"/>
+    <text x="228" y="144" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF">1</text>
+    <text x="260" y="142" font-size="14" font-weight="700" fill="{{NODE_1_TEXT}}">{{NODE_1_TITLE}}</text>
+    <text x="220" y="170" font-size="11" fill="#374151">{{NODE_1_DESC_LINE_1}}</text>
+    <text x="220" y="186" font-size="11" fill="#374151">{{NODE_1_DESC_LINE_2}}</text>
+  </g>
+
+  <!-- CARD 2 -->
+  <g filter="url(#cardShadow)">
+    <rect x="200" y="260" width="300" height="100" rx="12" fill="{{NODE_2_BG}}" stroke="{{NODE_2_BORDER}}" stroke-width="2"/>
+    <circle cx="228" cy="288" r="16" fill="{{NODE_2_BORDER}}"/>
+    <text x="228" y="294" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF">2</text>
+    <text x="260" y="292" font-size="14" font-weight="700" fill="{{NODE_2_TEXT}}">{{NODE_2_TITLE}}</text>
+    <text x="220" y="320" font-size="11" fill="#374151">{{NODE_2_DESC_LINE_1}}</text>
+    <text x="220" y="336" font-size="11" fill="#374151">{{NODE_2_DESC_LINE_2}}</text>
+  </g>
+
+  <!-- CARD 3 -->
+  <g filter="url(#cardShadow)">
+    <rect x="200" y="410" width="300" height="100" rx="12" fill="{{NODE_3_BG}}" stroke="{{NODE_3_BORDER}}" stroke-width="2"/>
+    <circle cx="228" cy="438" r="16" fill="{{NODE_3_BORDER}}"/>
+    <text x="228" y="444" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF">3</text>
+    <text x="260" y="442" font-size="14" font-weight="700" fill="{{NODE_3_TEXT}}">{{NODE_3_TITLE}}</text>
+    <text x="220" y="470" font-size="11" fill="#374151">{{NODE_3_DESC_LINE_1}}</text>
+    <text x="220" y="486" font-size="11" fill="#374151">{{NODE_3_DESC_LINE_2}}</text>
+  </g>
+
+  <!-- CARD 4 -->
+  <g filter="url(#cardShadow)">
+    <rect x="200" y="560" width="300" height="100" rx="12" fill="{{NODE_4_BG}}" stroke="{{NODE_4_BORDER}}" stroke-width="2"/>
+    <circle cx="228" cy="588" r="16" fill="{{NODE_4_BORDER}}"/>
+    <text x="228" y="594" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF">4</text>
+    <text x="260" y="592" font-size="14" font-weight="700" fill="{{NODE_4_TEXT}}">{{NODE_4_TITLE}}</text>
+    <text x="220" y="620" font-size="11" fill="#374151">{{NODE_4_DESC_LINE_1}}</text>
+    <text x="220" y="636" font-size="11" fill="#374151">{{NODE_4_DESC_LINE_2}}</text>
+  </g>
+
+  <!-- CONECTORES -->
+  <line x1="350" y1="210" x2="350" y2="260" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="350" y1="360" x2="350" y2="410" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="350" y1="510" x2="350" y2="560" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- LEGENDA OPCIONAL -->
+  <text x="350" y="720" text-anchor="middle" font-size="11" fill="#64748B" font-style="italic">{{LEGEND}}</text>
+</svg>

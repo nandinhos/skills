@@ -1,0 +1,30 @@
+{
+  "id": "lesson_20260514_002500_741920",
+  "title": "Livewire dispatch vs Alpine dispatch para modais slide-over",
+  "problem": "Botoes de modais usando Livewire.dispatch() não abrem slide-overs do TallUI que escutam eventos Alpine.js modal-show",
+  "solution": "Usar $dispatch('modal-show', { name: 'modal-name' }) ao invés de Livewire.dispatch() para modais Alpine.js. Livewire.dispatch() é evento server-side, $dispatch() é client-side Alpine.",
+  "stack": "Laravel/Livewire/Alpine/TallUI",
+  "tags": ["livewire", "alpine", "modal", "slide-over", "tall-ui", "events"],
+  "timestamp": "20260514_002500",
+  "validated": true,
+  "applied": true,
+  "approved": true,
+  "approved_at": "2026-05-14T00:25:00Z",
+  "approved_by": "user",
+  "skill_path": "skills/learned-lesson",
+  "skill_name": "learned-lesson",
+  "compiled_at": "2026-05-14T00:26:00Z",
+  "validated_at": "2026-05-14T00:20:00Z",
+  "context": {
+    "affected_files": [
+      "resources/views/components/receivables/⚡index.blade.php"
+    ],
+    "component": "x-tall-ui.slide-over",
+    "event_listener": "modal-show.window",
+    "livewire_component": "livewire:receivables.create"
+  },
+  "examples": {
+    "wrong": "@click=\"Livewire.dispatch('open-create-receivable')\"",
+    "correct": "@click=\"$dispatch('modal-show', { name: 'create-receivable' })\""
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Ingestão via MCP",
+    "subtitle": "Fluxo real de uma peça: ingest → sanitize → curadoria MiniMax → memória",
+    "output": "devmemory-sequence.html",
+    "viewBox": [
+      820,
+      760
+    ]
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "Projeto",
+      "sublabel": "cliente MCP"
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "MCP HTTP",
+      "sublabel": "/api/mcp"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Capture",
+      "sublabel": "ingest"
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "Sanitizer",
+      "sublabel": "redige"
+    },
+    {
+      "id": "redis",
+      "type": "database",
+      "label": "Fila",
+      "sublabel": "CurateJob"
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "MiniMax",
+      "sublabel": "curadoria"
+    },
+    {
+      "id": "trace",
+      "type": "messagebus",
+      "label": "Registro",
+      "sublabel": "execution"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 295,
+      "label": "Ingestão"
+    },
+    {
+      "from": 315,
+      "to": 505,
+      "label": "Curadoria"
+    },
+    {
+      "from": 525,
+      "to": 665,
+      "label": "Resultado + registro"
+    }
+  ],
+  "messages": [
+    {
+      "from": "user",
+      "to": "web",
+      "y": 185,
+      "label": "memory_ingest (Bearer)",
+      "variant": "default"
+    },
+    {
+      "from": "web",
+      "to": "api",
+      "y": 228,
+      "label": "cria captura",
+      "variant": "emphasis"
+    },
+    {
+      "from": "api",
+      "to": "auth",
+      "y": 270,
+      "label": "sanitiza",
+      "variant": "security"
+    },
+    {
+      "from": "auth",
+      "to": "api",
+      "y": 305,
+      "label": "sanitizada ✓",
+      "variant": "return"
+    },
+    {
+      "from": "api",
+      "to": "redis",
+      "y": 354,
+      "label": "enfileira",
+      "variant": "default"
+    },
+    {
+      "from": "redis",
+      "to": "api",
+      "y": 391,
+      "label": "dispatch",
+      "variant": "return"
+    },
+    {
+      "from": "api",
+      "to": "db",
+      "y": 443,
+      "label": "prepare(input)",
+      "variant": "emphasis"
+    },
+    {
+      "from": "db",
+      "to": "api",
+      "y": 489,
+      "label": "LessonDraft (676→770 tok)",
+      "variant": "return"
+    },
+    {
+      "from": "api",
+      "to": "redis",
+      "y": 536,
+      "label": "grava execution",
+      "variant": "dashed"
+    },
+    {
+      "from": "api",
+      "to": "trace",
+      "y": 580,
+      "label": "usage + provider",
+      "variant": "dashed"
+    },
+    {
+      "from": "api",
+      "to": "web",
+      "y": 625,
+      "label": "curated ✓",
+      "variant": "return"
+    },
+    {
+      "from": "web",
+      "to": "user",
+      "y": 662,
+      "label": "capture_id + status",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "web",
+      "from": 220,
+      "to": 668,
+      "type": "frontend"
+    },
+    {
+      "participant": "api",
+      "from": 228,
+      "to": 632,
+      "type": "backend"
+    },
+    {
+      "participant": "auth",
+      "from": 265,
+      "to": 310,
+      "type": "security"
+    },
+    {
+      "participant": "redis",
+      "from": 349,
+      "to": 398,
+      "type": "database"
+    },
+    {
+      "participant": "db",
+      "from": 438,
+      "to": 496,
+      "type": "database"
+    },
+    {
+      "participant": "trace",
+      "from": 575,
+      "to": 630,
+      "type": "messagebus"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Caminho feliz",
+      "items": [
+        "Projeto → MCP → CaptureService → fila → MiniMax",
+        "Retornos são mais discretos que as idas",
+        "As barras mostram a duração de cada dono"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Política + fronteira",
+      "items": [
+        "A sanitização redige segredos antes de tudo",
+        "A captura crua é imutável",
+        "A curadoria decide: memória nova ou dedup"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Rastro",
+      "items": [
+        "CurationExecution grava provider, modelo e usage",
+        "Medido de verdade: ~12s/peça, MiniMax-M2.5",
+        "Lote Tier 1: 10 memórias novas + 7 deduplicadas"
+      ]
+    }
+  ]
+}

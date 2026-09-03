@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Linhagem do Conhecimento",
+    "subtitle": "Da captura crua à Skill, com fronteira de segredo — renderizado pelo Archify",
+    "output": "devmemory-dataflow.html",
+    "viewBox": [
+      1080,
+      760
+    ]
+  },
+  "stages": [
+    {
+      "label": "Fontes"
+    },
+    {
+      "label": "Ingestão"
+    },
+    {
+      "label": "Curadoria"
+    },
+    {
+      "label": "Armazenamento"
+    },
+    {
+      "label": "Consumo"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "Escavação",
+      "sublabel": "projetos ~/",
+      "stage": 0,
+      "row": 0,
+      "tag": "peças"
+    },
+    {
+      "id": "mobile",
+      "type": "frontend",
+      "label": "Captura externa",
+      "sublabel": "memory_ingest",
+      "stage": 0,
+      "row": 2,
+      "tag": "eventos"
+    },
+    {
+      "id": "edge",
+      "type": "cloud",
+      "label": "CaptureService",
+      "sublabel": "sanitize",
+      "stage": 1,
+      "row": 1,
+      "tag": "redige"
+    },
+    {
+      "id": "consent",
+      "type": "security",
+      "label": "PromotionPolicy",
+      "sublabel": "filtro",
+      "stage": 2,
+      "row": 0,
+      "tag": "guarda"
+    },
+    {
+      "id": "stream",
+      "type": "messagebus",
+      "label": "Curadoria MiniMax",
+      "sublabel": "LessonDraft",
+      "stage": 2,
+      "row": 2,
+      "tag": "structured"
+    },
+    {
+      "id": "pii",
+      "type": "security",
+      "label": "Segredos",
+      "sublabel": "redigidos",
+      "stage": 3,
+      "row": 0,
+      "tag": "restrito"
+    },
+    {
+      "id": "warehouse",
+      "type": "database",
+      "label": "Memórias",
+      "sublabel": "pending / validated",
+      "stage": 3,
+      "row": 2,
+      "tag": "curado"
+    },
+    {
+      "id": "features",
+      "type": "database",
+      "label": "Skills",
+      "sublabel": "compiladas",
+      "stage": 3,
+      "row": 4,
+      "tag": "git"
+    },
+    {
+      "id": "dashboard",
+      "type": "backend",
+      "label": "UI + MCP",
+      "sublabel": "list / search",
+      "stage": 4,
+      "row": 1,
+      "tag": "tools"
+    },
+    {
+      "id": "model",
+      "type": "backend",
+      "label": "Recorrência",
+      "sublabel": "dedup",
+      "stage": 4,
+      "row": 4,
+      "tag": "score"
+    }
+  ],
+  "flows": [
+    {
+      "from": "web",
+      "to": "edge",
+      "label": "peças escavadas",
+      "classification": "conhecimento",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left",
+      "via": [
+        [
+          184,
+          157
+        ],
+        [
+          184,
+          271
+        ]
+      ],
+      "labelAt": [
+        204,
+        190
+      ]
+    },
+    {
+      "from": "mobile",
+      "to": "edge",
+      "label": "capturas",
+      "classification": "eventos",
+      "variant": "default",
+      "fromSide": "right",
+      "toSide": "left",
+      "via": [
+        [
+          222,
+          385
+        ],
+        [
+          222,
+          271
+        ]
+      ],
+      "labelAt": [
+        220,
+        342
+      ]
+    },
+    {
+      "from": "edge",
+      "to": "consent",
+      "label": "sanitizado + política",
+      "classification": "fronteira segredo",
+      "variant": "security",
+      "fromSide": "top",
+      "toSide": "left",
+      "via": [
+        [
+          315,
+          112
+        ],
+        [
+          450,
+          112
+        ],
+        [
+          450,
+          157
+        ]
+      ],
+      "labelAt": [
+        382,
+        100
+      ]
+    },
+    {
+      "from": "edge",
+      "to": "stream",
+      "label": "aceitas → curar",
+      "classification": "append-only",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left",
+      "via": [
+        [
+          420,
+          271
+        ],
+        [
+          420,
+          385
+        ]
+      ],
+      "labelAt": [
+        438,
+        324
+      ]
+    },
+    {
+      "from": "consent",
+      "to": "pii",
+      "label": "segredos",
+      "classification": "redigido",
+      "variant": "security",
+      "route": "straight",
+      "labelAt": [
+        638,
+        144
+      ]
+    },
+    {
+      "from": "stream",
+      "to": "warehouse",
+      "label": "fatos não-PII",
+      "classification": "não-segredo",
+      "variant": "emphasis",
+      "route": "straight",
+      "labelAt": [
+        638,
+        372
+      ]
+    },
+    {
+      "from": "warehouse",
+      "to": "features",
+      "label": "agrupa + compila",
+      "classification": "batch",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight",
+      "labelAt": [
+        745,
+        496
+      ]
+    },
+    {
+      "from": "warehouse",
+      "to": "dashboard",
+      "label": "list / search",
+      "classification": "read-only",
+      "variant": "default",
+      "fromSide": "right",
+      "toSide": "left",
+      "via": [
+        [
+          852,
+          385
+        ],
+        [
+          852,
+          271
+        ]
+      ],
+      "labelAt": [
+        830,
+        326
+      ]
+    },
+    {
+      "from": "features",
+      "to": "model",
+      "label": "vetores",
+      "classification": "derivado",
+      "variant": "dashed",
+      "route": "straight",
+      "labelAt": [
+        852,
+        598
+      ]
+    },
+    {
+      "from": "pii",
+      "to": "dashboard",
+      "label": "acesso restrito",
+      "classification": "aprovado",
+      "variant": "security",
+      "fromSide": "right",
+      "toSide": "top",
+      "via": [
+        [
+          878,
+          157
+        ],
+        [
+          878,
+          212
+        ],
+        [
+          960,
+          212
+        ]
+      ],
+      "labelAt": [
+        880,
+        198
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Caminho principal",
+      "items": [
+        "Dados fluem: fonte → ingestão → curadoria → store → consumo",
+        "A esteira quente fica clara mesmo com fluxos batch",
+        "Rótulos nomeiam ativos, não verbos genéricos"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Fronteira sensível",
+      "items": [
+        "Sanitize e política aparecem como fluxos de segurança",
+        "Segredos são redigidos e ficam restritos",
+        "A captura crua é imutável e separada"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Consumidores",
+      "items": [
+        "UI e MCP leem memórias curadas",
+        "Skills são compiladas e versionadas em git",
+        "Recorrência deriva o score de dedup"
+      ]
+    }
+  ]
+}

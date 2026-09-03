@@ -1,0 +1,23 @@
+{
+  "skill_name": "legacy-code-sanitizer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Execute análise de sanitização no sistema legado em /home/nandodev/projects/skynet-v2/legacy. Gere o relatório completo com todas as vulnerabilidades identificadas, métricas, score de maturidade e roadmap de normalização em JSON com contratos canônicos.",
+      "expected_output": "Deve gerar: EXECUTIVE-SUMMARY.md, SECURITY.md, BUGS.md, CODE-SMELLS.md, PERFORMANCE.md, DEPENDENCIES.md, METRICS.json, SCORE.md e pasta roadmap/ com contratos JSON. O relatório deve conter minimum 50 vulnerabilidades identificadas com código atual e sugestão de correção.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Preciso identificar todos os problemas de segurança (SQL injection, XSS, CSRF) em um sistema PHP legado que usa mysqli com queries dinámicas. Quais padrões de detecção devo usar e qual será o formato do roadmap gerado?",
+      "expected_output": "Deve explicar os padrões de detecção para SEC-001 (SQLi), SEC-002 (XSS), SEC-003 (CSRF), e descrever a estrutura do contrato canônico JSON com campos: contract_id, severity, current_code, suggested_fix, acceptance_criteria, llm_prompt.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Gere um relatório de sanitização básico para uma aplicação PHP com 5 arquivos pequenos (menos de 100 linhas cada). O sistema tem: 1 arquivo com eval(), 1 com concatenação SQL, 1 com senha hardcoded, e 2 arquivos limpos. Calcule o score de maturidade e gere os contratos JSON.",
+      "expected_output": "Deve identificar as 3 vulnerabilidades (1 SQLi, 1 RCE, 1 Secret), classificá-las corretamente por severidade, gerar 3 contratos JSON com suggested_fix e acceptance_criteria, e calcular o score overall com breakdown por categoria.",
+      "files": []
+    }
+  ]
+}

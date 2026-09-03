@@ -1,0 +1,38 @@
+{
+  "$schema": "https://design-tokens.io/schema.json",
+  "name": "Brand Name",
+  "colors": {
+    "primary": "#B2F142",
+    "secondary": "#6941C6",
+    "neutral": {
+      "900": "#0D0D0D",
+      "100": "#F9F9F9",
+      "200": "#EFEFEF"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": "Inter, ui-sans-serif, system-ui, sans-serif"
+    }
+  },
+  "spacing": {
+    "2xl": "1rem",
+    "3xl": "1.5rem",
+    "4xl": "2rem"
+  },
+  "radius": {
+    "sm": "0.5rem",
+    "md": "0.75rem",
+    "lg": "1rem",
+    "xl": "1.5rem"
+  },
+  "shadows": {
+    "sm": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+    "md": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+    "lg": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)"
+  },
+  "icons": {
+    "library": "phosphor",
+    "weight": "regular"
+  }
+}
