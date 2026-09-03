@@ -1,4 +1,29 @@
-# Arquivos compactados e backups legados
+# ==============================================================================
+# Gitignore: Whitelist Mode - Apenas Skills Refatoradas e Aprovadas (Ouro)
+# ==============================================================================
+
+# Ignorar tudo na raiz por padrão
+/*
+
+# Arquivos essenciais do repositório
+!/.gitignore
+!/README.md
+
+# ==============================================================================
+# SUÍTE V2.0 APROVADA (Tirar do ignore conforme forem sendo refatoradas)
+# ==============================================================================
+!/systematic-debugging/
+!/ddd-deep-domain/
+!/legacy-code-sanitizer/
+!/repo-reverse-engineering/
+!/laravel-migration-planner/
+!/laravel-design-system-v3/
+!/laravel-frontend-design/
+!/learned-lesson/
+
+# ==============================================================================
+# Bloqueios globais de lixo e temporários
+# ==============================================================================
 *.rar
 *.zip
 *.tar.gz
@@ -7,16 +32,10 @@
 *.tmp
 *.swp
 s
-
-# WSL Zone Identifiers
 *Zone.Identifier
 *:Zone.Identifier
-
-# Python e caches
 __pycache__/
 *.pyc
 .pytest_cache/
-
-# Sistema operacional
 .DS_Store
 Thumbs.db
